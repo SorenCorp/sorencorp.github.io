@@ -3,7 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>La Racha</title>
+    <title>La Racha: hábitos con amigos</title>
+    <meta name="description" content="Rachas diarias, mutuas y sin excusas. Disponible para Android y iPhone.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sorencorp.github.io/la-racha/">
+    <meta property="og:title" content="La Racha: hábitos con amigos">
+    <meta property="og:description" content="Rachas diarias, mutuas y sin excusas. Disponible para Android y iPhone.">
+    <meta property="og:image" content="https://sorencorp.github.io/la-racha/compartir.jpg">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="500">
+    <meta name="twitter:card" content="summary_large_image">
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -66,10 +75,18 @@
 
     <p>La Racha es una aplicaci&oacute;n social para el seguimiento de rachas y h&aacute;bitos. Crea rachas individuales o mutuas con tus amigos, lleva tu historial de progreso y recibe recordatorios para no perder el ritmo.</p>
 
-    <div class="stores">
-        <a href="https://play.google.com/store/apps/details?id=com.sorencorp.la_racha">Descargar en Google Play</a>
-        <a href="https://apps.apple.com/app/id6844863720">Descargar en el App Store</a>
+    <div class="stores" id="stores">
+        <a id="play" href="https://play.google.com/store/apps/details?id=com.sorencorp.la_racha">Descargar en Google Play</a>
+        <a id="appstore" href="https://apps.apple.com/app/id6844863720">Descargar en el App Store</a>
     </div>
+    <script>
+        // En iPhone/iPad, la tienda de Apple va primero.
+        if (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
+            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+            var s = document.getElementById('stores');
+            s.insertBefore(document.getElementById('appstore'), s.firstChild);
+        }
+    </script>
 
     <div class="links">
         <a href="privacy-policy.html">Pol&iacute;tica de Privacidad</a>
