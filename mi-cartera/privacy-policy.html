@@ -67,11 +67,11 @@
     <h1>Privacy Policy</h1>
 
     <div class="meta">
-        App: <strong>MiCartera</strong> &middot; Developer: <strong>SorenCorp</strong> &middot; Last updated: December 4, 2026
+        App: <strong>MiCartera</strong> &middot; Developer: <strong>SorenCorp</strong> &middot; Last updated: December 14, 2026
     </div>
 
     <h2>1. Introduction</h2>
-    <p>MiCartera ("the App") is a personal digital vault for managing documents, pets, and health information on Android, developed by SorenCorp. This Privacy Policy explains what data is collected when you use the App and how it is used.</p>
+    <p>MiCartera ("the App") is a personal digital vault for managing documents, pets, and health information on Android and iPhone, developed by SorenCorp. This Privacy Policy explains what data is collected when you use the App and how it is used.</p>
 
     <h2>2. Data We Collect</h2>
     <p>MiCartera does <strong>not</strong> directly collect, store, or transmit any personal information to SorenCorp or external servers.</p>
@@ -85,7 +85,7 @@
     <p>This data is collected and processed by Google LLC under their own privacy policy.</p>
 
     <h2>3. Camera Permission</h2>
-    <p>The App uses the <strong>CAMERA</strong> permission to allow you to scan and photograph your documents (ID cards, passports, licenses, etc.).</p>
+    <p>The App uses the <strong>CAMERA</strong> permission to allow you to scan and photograph your documents (ID cards, passports, licenses, etc.) and to read the QR codes used to set up two-step verification. QR codes are read on your device; the camera image is not saved or sent.</p>
     <ul>
         <li>Photos are <strong>stored locally on your device only</strong></li>
         <li>Never uploaded, transmitted, or shared with any server</li>
@@ -99,7 +99,7 @@
         <li>Documents (photos and metadata)</li>
         <li>Pet information (name, breed, vaccinations)</li>
         <li>Health data (appointments, medications, allergies, checkups)</li>
-        <li>Passwords you save in the Passwords (Claves) section</li>
+        <li>Passwords and two-step verification (2FA) keys you save in the Passwords (Claves) section</li>
         <li>Biometric authentication settings</li>
     </ul>
     <p>This data:</p>
@@ -109,15 +109,16 @@
         <li>Is encrypted by your device's security</li>
         <li>Is deleted when you uninstall the App</li>
     </ul>
-    <p>If you turn on Android's own device backup, Android may include the App's data in that backup, which is managed by your Google account. Saved passwords are always excluded from these backups.</p>
+    <p>If you turn on your phone's own backup (Google backup on Android or iCloud on iPhone), it may include the App's data, managed by your Google or Apple account. Saved passwords and 2FA keys are always excluded from these backups.</p>
+    <p>You can export all your data, including passwords and 2FA keys, to a file encrypted with a password you choose. The file is created on your device and goes only where you decide to save or send it. SorenCorp never receives the file or its password and cannot recover them.</p>
 
     <h2>5. Security</h2>
     <p>Access to your data is protected by:</p>
     <ul>
-        <li><strong>4-digit PIN</strong> (hashed with SHA-256, stored locally only)</li>
+        <li><strong>PIN</strong> (hashed with SHA-256, stored locally only)</li>
         <li><strong>Biometric authentication</strong> (fingerprint or face recognition)</li>
-        <li><strong>Device-level encryption</strong> (handled by Android)</li>
-        <li><strong>Saved passwords</strong> are additionally encrypted with AES-256-GCM using a key kept in the Android Keystore of your device. Screenshots are blocked in that section, and copied passwords are cleared from the clipboard after 30 seconds.</li>
+        <li><strong>Device-level encryption</strong> (handled by Android or iOS)</li>
+        <li><strong>Saved passwords and 2FA keys</strong> are additionally encrypted with AES-256-GCM using a key kept in the Android Keystore or the iPhone Keychain of your device. On Android, screenshots are blocked in that section; on iPhone, it is hidden in the app switcher. Copied passwords and codes are cleared from the clipboard after 30 seconds.</li>
     </ul>
     <p>We do not have access to your data at any time.</p>
 
@@ -134,7 +135,12 @@
             <td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td>
         </tr>
         <tr>
-            <td>Google Play Billing</td>
+            <td>Google ML Kit (Android only)</td>
+            <td>Reading QR codes on the device. The image and the code are not sent to Google; ML Kit may send technical data such as device model, app version, performance and error metrics</td>
+            <td><a href="https://developers.google.com/ml-kit/terms">https://developers.google.com/ml-kit/terms</a></td>
+        </tr>
+        <tr>
+            <td>Google Play Billing (Android) / Apple In-App Purchase (iPhone)</td>
             <td>In-app purchases</td>
             <td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td>
         </tr>
@@ -143,8 +149,8 @@
     <h2>7. In-App Purchases</h2>
     <p>MiCartera offers an optional non-consumable purchase to remove advertisements ("Remove Ads").</p>
     <ul>
-        <li>Purchase is processed by <strong>Google Play Billing</strong></li>
-        <li>Your payment information is handled by Google, not by SorenCorp</li>
+        <li>Purchase is processed by <strong>Google Play Billing</strong> on Android or the <strong>App Store</strong> on iPhone</li>
+        <li>Your payment information is handled by Google or Apple, not by SorenCorp</li>
         <li>No personal health data is transmitted during purchase</li>
         <li>The purchase status is stored locally on your device</li>
     </ul>
@@ -158,18 +164,18 @@
         </tr>
         <tr>
             <td>CAMERA</td>
-            <td>Scan documents with photo</td>
+            <td>Scan documents and read 2FA QR codes</td>
             <td>Stored locally, never transmitted</td>
         </tr>
         <tr>
-            <td>READ_MEDIA_IMAGES</td>
-            <td>Access gallery for photos</td>
+            <td>System photo picker (no storage permission)</td>
+            <td>Attach photos you choose</td>
             <td>Stored locally, never transmitted</td>
         </tr>
         <tr>
-            <td>USE_BIOMETRIC</td>
+            <td>USE_BIOMETRIC / Face ID</td>
             <td>Fingerprint/face unlock</td>
-            <td>Processed by Android, not stored by App</td>
+            <td>Processed by the phone's system, not stored by App</td>
         </tr>
         <tr>
             <td>SCHEDULE_EXACT_ALARM</td>
@@ -201,7 +207,7 @@
     <p>We may update this Privacy Policy from time to time. Continued use of the App after changes constitutes acceptance of the new policy.</p>
 
     <h2>13. Compliance</h2>
-    <p>MiCartera is designed to comply with GDPR, CCPA, and Android Privacy Requirements.</p>
+    <p>MiCartera is designed to comply with GDPR, CCPA, and the privacy requirements of Google Play and the App Store.</p>
 
     <h2>14. Contact</h2>
     <p>If you have any questions about this Privacy Policy, contact us at: <a href="mailto:daveloper0+sorencorp@gmail.com">daveloper0+sorencorp@gmail.com</a></p>
