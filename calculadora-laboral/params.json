@@ -1,1 +1,17 @@
-{"year": 2026, "smmlv": 1750905, "auxilio": 249095}
+{
+  "year": 2027,
+  "smmlv": 1927746,
+  "auxilio": 294254,
+  "decretos": [
+    {
+      "titulo": "Decreto 1985 de 2026 (Presidencia de la República)",
+      "uso": "Salario mínimo mensual legal vigente para 2027.",
+      "url": "https://dapre.presidencia.gov.co/normativa/normativa/DECRETO%20No.%201985%20DEL%2023%20DE%20DICIEMBRE%20DE%202026.pdf"
+    },
+    {
+      "titulo": "Decreto 1986 de 2026 (Presidencia de la República)",
+      "uso": "Auxilio de transporte para 2027.",
+      "url": "https://dapre.presidencia.gov.co/normativa/normativa/DECRETO%20No.%201986%20DEL%2023%20DE%20DICIEMBRE%20DE%202026.pdf"
+    }
+  ]
+}
