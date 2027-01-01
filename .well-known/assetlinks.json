@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sorencorp.la_racha",
+      "sha256_cert_fingerprints": [
+        "EC:CF:0D:64:A9:BC:AB:92:10:B4:C0:29:51:8C:B5:A5:41:8F:A2:E0:F1:BE:51:2C:19:02:BD:F4:DD:82:66:9B"
+      ]
+    }
+  }
+]

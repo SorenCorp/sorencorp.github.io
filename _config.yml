@@ -1,3 +1,4 @@
 theme: jekyll-theme-minimal
 title: SorenCorp
 description: Mobile apps developed by SorenCorp
+include: [".well-known"]

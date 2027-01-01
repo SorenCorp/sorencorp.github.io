@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Te invitaron a una racha</title>
+    <meta name="description" content="Acepta la invitación y mantengan viva la racha juntos.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Te invitaron a una racha 🔥">
+    <meta property="og:description" content="Acepta la invitación y mantengan viva la racha juntos.">
+    <meta property="og:image" content="https://sorencorp.github.io/la-racha/compartir.jpg">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="500">
+    <meta name="twitter:card" content="summary_large_image">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #1A1A2E; color: #fff; padding: 24px; text-align: center; line-height: 1.5; }
+        main { width: 100%; max-width: 420px; }
+        .llama { font-size: 64px; line-height: 1; }
+        h1 { font-size: 1.6rem; margin: 16px 0 8px; }
+        p { color: #b9bccb; margin: 0 0 20px; }
+        .boton { display: block; padding: 16px; margin: 0 0 12px; border-radius: 14px; font-weight: 700;
+            text-decoration: none; color: #fff; background: #0F3460; }
+        .boton.principal { background: #C8441B; }
+        .codigo { margin-top: 24px; padding: 16px; border-radius: 14px; background: #16213E; }
+        .codigo strong { display: block; font-size: 1.7rem; letter-spacing: .12em; margin-top: 4px; }
+        .codigo small { color: #b9bccb; }
+        [hidden] { display: none !important; }
+    </style>
+</head>
+<body>
+<main>
+    <div class="llama" aria-hidden="true">🔥</div>
+    <h1 id="titulo"></h1>
+    <p id="texto"></p>
+    <a class="boton principal" id="abrir"></a>
+    <a class="boton" id="instalar"></a>
+    <div class="codigo" id="caja"><span id="rotulo"></span><strong id="codigo"></strong><small id="ayuda"></small></div>
+</main>
+<script>
+    var es = /^es/i.test(navigator.language || 'es');
+    var t = es ? {
+        titulo: 'Te invitaron a una racha', texto: 'Márquenla los dos cada día. Si uno falla, se rompe para ambos.',
+        abrir: 'Abrir en La Racha', play: 'Instalar desde Google Play', apple: 'Instalar desde el App Store',
+        rotulo: 'Tu código', android: 'Al abrir la app, tu invitación te estará esperando.',
+        iphone: 'Después de instalarla, vuelve a tocar el enlace o escribe este código en Amigos → Tengo un código.',
+        mal: 'Este enlace está incompleto. Pide que te lo manden de nuevo.'
+    } : {
+        titulo: 'You\'re invited to a streak', texto: 'Check it off every day, both of you. If one misses, it breaks for both.',
+        abrir: 'Open in La Racha', play: 'Get it on Google Play', apple: 'Download on the App Store',
+        rotulo: 'Your code', android: 'Your invite will be waiting when you open the app.',
+        iphone: 'After installing, tap the link again or enter this code in Friends → I have a code.',
+        mal: 'This link is incomplete. Ask for it again.'
+    };
+    document.documentElement.lang = es ? 'es' : 'en';
+    document.title = t.titulo;
+    function ver(id, texto) { document.getElementById(id).textContent = texto; }
+    function el(id) { return document.getElementById(id); }
+
+    // Solo se usa si tiene la forma exacta: nada de lo que venga en el enlace se escribe tal cual.
+    var c = (new URLSearchParams(location.search).get('c') || '').toUpperCase();
+    if (!/^[A-HJKMNP-Z2-9]{8}$/.test(c)) c = '';
+    var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var play = 'https://play.google.com/store/apps/details?id=com.sorencorp.la_racha' +
+        (c ? '&referrer=' + encodeURIComponent('invita=' + c) : '');
+
+    ver('titulo', t.titulo); ver('abrir', t.abrir); ver('rotulo', t.rotulo);
+    ver('texto', c ? t.texto : t.mal);
+    ver('instalar', apple ? t.apple : t.play);
+    el('instalar').href = apple ? 'https://apps.apple.com/app/id6844863720' : play;
+    if (c) {
+        ver('codigo', c.slice(0, 4) + '-' + c.slice(4));
+        ver('ayuda', apple ? t.iphone : t.android);
+        el('abrir').href = /Android/.test(navigator.userAgent)
+            ? 'intent://invitar?c=' + c + '#Intent;scheme=laracha;package=com.sorencorp.la_racha;S.browser_fallback_url=' + encodeURIComponent(play) + ';end'
+            : 'laracha://invitar?c=' + c;
+    } else {
+        el('abrir').hidden = true; el('caja').hidden = true;
+    }
+</script>
+</body>
+</html>
